@@ -12,11 +12,11 @@ class ProdutoController {
                 res.status(201).json({
                     "status": "Criado",
                     "codigo": 201,
-                    "mensagem": produto   
+                    "produto": produto   
                     
-        })
-    })
-    .catch()
+                })
+            }).catch(err => next(err))
+            
     }
 
     static alterar(req, res) {
@@ -46,17 +46,18 @@ class ProdutoController {
    }
 
     static listar(req, res) {
-      
+        let produto = new ProdutoModel({id:null, nome:null, preco:null})
+        produto.listar()
+            .then((produtos) => {
                 res.status(200).json({
                     "status": "Sucesso",
                     "codigo": 200,
-                    "mensagem": `Lista de produtos`,
-                    "produtos": []
-        })
+                    "produtos": produtos
+                })
+            })
     }
+
 }
-
-
 
 
 

@@ -26,7 +26,11 @@ class ProdutoModel {
     }
      alterar() {}
      apagar() {}
-     listars() {}
+     listar() {
+
+        return db("produtos").select("id", "nome", "preco")
+            .catch(err => console.log(err))
+    }
 }
 
 export default ProdutoModel
