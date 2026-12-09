@@ -20,8 +20,6 @@ class ProdutoModel {
 
         }).then((result) => {
             this.id = result[0]
-        }).catch((err) => {
-            console.log(err)
         })
     }
      alterar() {}
